@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Resizer — FreeXyra</title>
+  <meta name="description" content="Resize images to exact pixel dimensions or Instagram, YouTube and HD presets. Free, private, in your browser." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/tool.css" />
+</head>
+<body data-root="0">
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="crumbs"><a href="../index.html">Home</a> / Image Tools / Image Resizer</div>
+        <h1>Image Resizer</h1>
+        <p class="lede">Set exact pixel dimensions or pick a ready-made preset for Instagram, YouTube thumbnails or HD. Aspect ratio can be locked so nothing stretches.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:960px;">
+        <div class="tool-panel">
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload an image">
+            <span class="dz-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+            <h3>Drop an image here, or click to browse</h3>
+            <p>JPG, PNG or WEBP up to 25 MB</p>
+          </div>
+          <input type="file" id="fileInput" hidden />
+
+          <div id="editor" hidden>
+            <div class="resize-preview">
+              <img id="previewImg" alt="Uploaded image preview" />
+              <span id="dimsLabel" class="dims-label"></span>
+            </div>
+
+            <div class="tool-controls">
+              <div class="control">
+                <label for="presetWidth">Width (px)</label>
+                <input type="number" id="presetWidth" min="1" max="12000" value="800" />
+              </div>
+              <div class="control">
+                <label for="presetHeight">Height (px)</label>
+                <input type="number" id="presetHeight" min="1" max="12000" value="600" />
+              </div>
+              <div class="control checkbox-control">
+                <input type="checkbox" id="lockRatio" checked />
+                <label for="lockRatio">Lock aspect ratio</label>
+              </div>
+            </div>
+
+            <div class="preset-row" id="presetRow">
+              <button class="tool-btn preset-btn" data-w="1080" data-h="1080">Instagram Post · 1080×1080</button>
+              <button class="tool-btn preset-btn" data-w="1080" data-h="1920">Instagram Story · 1080×1920</button>
+              <button class="tool-btn preset-btn" data-w="1280" data-h="720">YouTube Thumbnail · 1280×720</button>
+              <button class="tool-btn preset-btn" data-w="1920" data-h="1080">Full HD · 1920×1080</button>
+              <button class="tool-btn preset-btn" data-w="3840" data-h="2160">4K UHD · 3840×2160</button>
+            </div>
+
+            <div class="tool-controls">
+              <div class="control" style="flex:0;">
+                <label for="format">Format</label>
+                <select id="format">
+                  <option value="image/jpeg">JPG</option>
+                  <option value="image/png">PNG</option>
+                  <option value="image/webp">WEBP</option>
+                </select>
+              </div>
+              <div class="control" id="qualityControl">
+                <label for="quality">Quality: <span id="qualityVal">90</span>%</label>
+                <input type="range" id="quality" min="10" max="100" value="90" />
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button class="btn btn-primary" id="btnResize">Resize &amp; Download</button>
+              <button class="btn btn-ghost" id="btnReset">Reset</button>
+            </div>
+
+            <div class="fc-progress" id="progress" hidden>
+              <div class="fc-progress-track"><div class="fc-progress-fill"></div></div>
+              <span class="fc-progress-label">Working…</span>
+            </div>
+
+            <div class="fc-status" id="status" hidden></div>
+
+            <div class="result-card" id="resultCard" hidden>
+              <span class="badge-success">Resized</span>
+              <div class="result-meta" id="resultMeta"></div>
+              <img id="resultImg" alt="Resized result" style="max-height:340px;border:1px solid var(--border);border-radius:12px;" />
+              <div class="action-row">
+                <button class="btn btn-primary" id="btnDownload">Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/tools-data.js"></script>
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/tools/image-resizer.js"></script>
+</body>
+</html>

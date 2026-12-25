@@ -1,0 +1,90 @@
+/* FreeXyra — image and video watermark remover editor styles */
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 6px;
+}
+.tool-group { display: flex; gap: 6px; }
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.tool-btn:hover:not(:disabled) { border-color: var(--cherry); color: var(--accent); }
+.tool-btn.active { background: var(--cherry); border-color: var(--cherry); color: var(--white); }
+.tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.brush-size {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.brush-size input[type="range"] { width: 110px; accent-color: var(--cherry); }
+.brush-size span { min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+
+.zoom-group { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.zoom-group span { font-size: 13px; font-weight: 700; min-width: 44px; text-align: center; color: var(--ink-soft); }
+.zoom-group .tool-btn { padding: 8px 12px; }
+
+.editor-hint { font-size: 13.5px; color: var(--ink-soft); margin: 10px 2px; }
+
+.editor-canvas-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: auto;
+  background: var(--bg-alt);
+  max-height: 560px;
+  min-height: 280px;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+#canvasStack { position: relative; flex: none; cursor: crosshair; touch-action: none; }
+#baseCanvas, #maskOverlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#baseCanvas { position: relative; display: block; }
+#maskOverlay { pointer-events: none; }
+
+#rectDrag {
+  position: absolute;
+  border: 2px solid var(--cherry);
+  background: rgba(178, 31, 53, 0.22);
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.method-select {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+}
+.method-select:focus { border-color: var(--cherry); }
+
+@media (max-width: 640px) {
+  .zoom-group { margin-left: 0; }
+  .editor-toolbar { gap: 10px; }
+}

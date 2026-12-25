@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Format Converter — FreeXyra</title>
+  <meta name="description" content="Convert images between PNG, JPG and WEBP with quality control and transparency handling. Free and private." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/tool.css" />
+</head>
+<body data-root="0">
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="crumbs"><a href="../index.html">Home</a> / Image Tools / Image Format Converter</div>
+        <h1>Image Format Converter</h1>
+        <p class="lede">Convert between PNG, JPG and WEBP with a quality dial and correct transparency handling — PNG and WEBP keep their alpha channel, JPG gets a white background.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:960px;">
+        <div class="tool-panel">
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload an image">
+            <span class="dz-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+            <h3>Drop an image here, or click to browse</h3>
+            <p>PNG, JPG, JPEG or WEBP up to 25 MB</p>
+          </div>
+          <input type="file" id="fileInput" hidden />
+
+          <div id="editor" hidden>
+            <div class="convert-preview">
+              <div>
+                <img id="previewImg" alt="Original image" />
+                <span class="dims-label" id="origLabel"></span>
+              </div>
+            </div>
+
+            <div class="tool-controls">
+              <div class="control" style="flex:0;">
+                <label for="targetFormat">Convert to</label>
+                <select id="targetFormat">
+                  <option value="image/png">PNG (keeps transparency)</option>
+                  <option value="image/jpeg">JPG (white background)</option>
+                  <option value="image/webp">WEBP (keeps transparency)</option>
+                </select>
+              </div>
+              <div class="control" id="qualityControl">
+                <label for="quality">Quality: <span id="qualityVal">90</span>%</label>
+                <input type="range" id="quality" min="10" max="100" value="90" />
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button class="btn btn-primary" id="btnConvert">Convert</button>
+              <button class="btn btn-ghost" id="btnReset">Reset</button>
+            </div>
+
+            <div class="fc-progress" id="progress" hidden>
+              <div class="fc-progress-track"><div class="fc-progress-fill"></div></div>
+              <span class="fc-progress-label">Working…</span>
+            </div>
+            <div class="fc-status" id="status" hidden></div>
+
+            <div class="result-card" id="resultCard" hidden>
+              <span class="badge-success">Converted</span>
+              <div class="result-meta" id="resultMeta"></div>
+              <div class="compare-wrap">
+                <figure>
+                  <figcaption>Before</figcaption>
+                  <div class="compare-img-box"><img id="beforeImg" alt="Original" /></div>
+                </figure>
+                <figure>
+                  <figcaption>After</figcaption>
+                  <div class="compare-img-box"><img id="afterImg" alt="Converted" /></div>
+                </figure>
+              </div>
+              <div class="action-row">
+                <button class="btn btn-primary" id="btnDownload">Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/tools-data.js"></script>
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/tools/image-format-converter.js"></script>
+</body>
+</html>

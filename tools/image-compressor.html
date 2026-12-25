@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Compressor — FreeXyra</title>
+  <meta name="description" content="Compress JPG, PNG and WEBP images in your browser. See exact savings before you download. Free and private." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/tool.css" />
+</head>
+<body data-root="0">
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="crumbs"><a href="../index.html">Home</a> / Image Tools / Image Compressor</div>
+        <h1>Image Compressor</h1>
+        <p class="lede">Shrink images for the web and messaging apps. Choose a quality level, see the exact size reduction, then download — all on your device.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:960px;">
+        <div class="tool-panel">
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload images">
+            <span class="dz-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+            <h3>Drop images here, or click to browse</h3>
+            <p>JPG, PNG or WEBP — as many as you like, up to 25 MB each</p>
+          </div>
+          <input type="file" id="fileInput" hidden multiple />
+
+          <div class="tool-controls" style="margin-top:20px;">
+            <div class="control">
+              <label for="quality">Quality: <span id="qualityVal">75</span>%</label>
+              <input type="range" id="quality" min="10" max="95" value="75" />
+            </div>
+            <div class="control" style="flex:0;">
+              <label for="format">Output format</label>
+              <select id="format">
+                <option value="image/jpeg">JPG</option>
+                <option value="image/webp">WEBP</option>
+              </select>
+            </div>
+            <div class="control" style="flex:0;">
+              <button class="btn btn-primary" id="btnCompress">Compress</button>
+            </div>
+          </div>
+
+          <div class="fc-progress" id="progress" hidden>
+            <div class="fc-progress-track"><div class="fc-progress-fill"></div></div>
+            <span class="fc-progress-label">Working…</span>
+          </div>
+
+          <div id="results" hidden>
+            <div class="result-card" style="background: var(--surface);">
+              <div class="result-meta" id="totals"></div>
+              <div class="action-row" style="margin-top:8px;">
+                <button class="btn btn-primary" id="btnDownloadAll">Download all</button>
+              </div>
+            </div>
+            <div id="resultList" style="display:grid;gap:14px;margin-top:14px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/tools-data.js"></script>
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/tools/image-compressor.js"></script>
+</body>
+</html>

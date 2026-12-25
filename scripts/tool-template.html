@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{NAME}} — FreeXyra</title>
+  <meta name="description" content="{{DESC}} Free, private and processed in your browser." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/tool.css" />
+</head>
+<body data-root="0">
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="crumbs"><a href="../index.html">Home</a> / {{SECTION}} / {{NAME}}</div>
+        <h1>{{NAME}}</h1>
+        <p class="lede">{{DESC}}.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:860px;">
+        <div class="tool-workspace">
+          <span class="cs-icon">{{ICON_SVG}}</span>
+          <h2>This tool opens here in Phase 2</h2>
+          <p>The full workspace — file upload, editing controls and download — is built into this page as each tool is implemented. The homepage catalog, search and navigation are already live.</p>
+          <a class="btn btn-primary" href="../index.html">Back to all tools</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/tools-data.js"></script>
+  <script type="module" src="/js/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Remover — FreeXyra</title>
+  <meta name="description" content="Remove image backgrounds with an AI model that runs entirely in your browser. Transparent PNG or solid colour, free and private." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/tool.css" />
+</head>
+<body data-root="0">
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="crumbs"><a href="../index.html">Home</a> / Image Tools / Background Remover</div>
+        <h1>Background Remover</h1>
+        <p class="lede">An AI segmentation model runs right here in your browser — the first run downloads it (about 40 MB), after that it is cached. Your photo never leaves this device.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:960px;">
+        <div class="tool-panel">
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload an image">
+            <span class="dz-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+            <h3>Drop a photo here, or click to browse</h3>
+            <p>JPG, PNG or WEBP up to 25 MB. Works best on people, products and animals.</p>
+          </div>
+          <input type="file" id="fileInput" hidden />
+
+          <div class="fc-progress" id="modelProgress" hidden>
+            <div class="fc-progress-track"><div class="fc-progress-fill"></div></div>
+            <span class="fc-progress-label">Loading model…</span>
+          </div>
+
+          <div class="fc-status" id="status" hidden></div>
+
+          <div id="editor" hidden>
+            <div class="result-card">
+              <div class="result-meta" id="resultMeta"></div>
+              <div class="compare-wrap">
+                <figure>
+                  <figcaption>Original</figcaption>
+                  <div class="compare-img-box"><img id="beforeImg" alt="Original photo" /></div>
+                </figure>
+                <figure>
+                  <figcaption>Background removed</figcaption>
+                  <div class="compare-img-box checker" id="resultBox"><img id="afterImg" alt="Result with background removed" /></div>
+                </figure>
+              </div>
+
+              <div class="tool-controls" style="margin-top:18px;">
+                <div class="control" style="flex:0;">
+                  <label for="bgMode">Background</label>
+                  <select id="bgMode">
+                    <option value="transparent">Transparent</option>
+                    <option value="color">Solid colour</option>
+                  </select>
+                </div>
+                <div class="control" id="colorControl" hidden>
+                  <label for="bgColor">Colour</label>
+                  <input type="color" id="bgColor" value="#FFF6E9" />
+                </div>
+                <div class="control" style="flex:0;">
+                  <button class="btn btn-primary" id="btnDownload">Download PNG</button>
+                </div>
+              </div>
+              <div class="action-row">
+                <button class="btn btn-ghost" id="btnReset">Start over</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/tools-data.js"></script>
+  <script type="module" src="/js/shell.js"></script>
+  <script type="module" src="/js/tools/background-remover.js"></script>
+</body>
+</html>
